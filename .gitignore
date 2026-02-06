@@ -1,0 +1,24 @@
+## .NET build output
+bin/
+obj/
+
+## User-specific files
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+
+## NuGet
+**/[Pp]ackages/*
+!**/[Pp]ackages/build/
+*.nupkg
+
+## VS directories
+.vs/
+.vscode/
+
+## Rider
+.idea/
+
+## Whisper models (too large for git)
+*.bin
