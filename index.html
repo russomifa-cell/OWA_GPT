@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AFT Call Manager Demo</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <h1>AFT Call Manager</h1>
+    <p class="subtitle">Demo di gestione videocall AFT con recap AI e archivio SharePoint simulato</p>
+  </header>
+
+  <main class="layout">
+    <section class="card">
+      <h2>1) Convocazione semplificata</h2>
+      <form id="meetingForm" class="form-grid">
+        <label>
+          Gruppo AFT
+          <select id="aftGroup" name="aftGroup" required>
+            <option value="">Seleziona...</option>
+            <option>AFT Nord</option>
+            <option>AFT Centro</option>
+            <option>AFT Sud</option>
+          </select>
+        </label>
+
+        <label>
+          Referente
+          <input id="host" name="host" type="text" placeholder="es. Rino Moraglia" required />
+        </label>
+
+        <label>
+          Data riunione
+          <input id="meetingDate" name="meetingDate" type="date" required />
+        </label>
+
+        <label>
+          Ora
+          <input id="meetingTime" name="meetingTime" type="time" required />
+        </label>
+
+        <label class="full">
+          Partecipanti (separati da virgola)
+          <input id="participants" name="participants" type="text" placeholder="MMG 1, MMG 2, Coordinatore" required />
+        </label>
+
+        <label class="full">
+          Link Teams
+          <input id="teamsLink" name="teamsLink" type="url" placeholder="https://teams.microsoft.com/..." required />
+        </label>
+
+        <div class="actions full">
+          <button type="submit">Convoca riunione</button>
+          <a id="openTeams" class="btn-secondary" href="#" target="_blank" rel="noreferrer">Apri call Teams</a>
+        </div>
+      </form>
+      <p id="status" class="status">Nessuna riunione convocata.</p>
+    </section>
+
+    <section class="card">
+      <h2>2) Trascrizione e sintesi AI</h2>
+      <label>
+        Transcript (mock)
+        <textarea id="transcript" rows="8" placeholder="[00:02] Dr. Rossi: ..."></textarea>
+      </label>
+      <div class="actions">
+        <button id="generateRecap">Genera recap AI</button>
+      </div>
+      <div id="aiOutput" class="ai-output hidden">
+        <h3>Verbale sintetico</h3>
+        <p id="summary"></p>
+        <h4>Punti chiave</h4>
+        <ul id="keyPoints"></ul>
+        <h4>Action item</h4>
+        <ul id="actionItems"></ul>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>3) Archivio SharePoint (simulato)</h2>
+      <div class="actions">
+        <button id="saveRecord">Archivia su SharePoint List</button>
+        <button id="clearRecords" class="btn-danger">Svuota archivio demo</button>
+      </div>
+      <table>
+        <thead>
+          <tr>
+            <th>AFT</th>
+            <th>Data/Ora</th>
+            <th>Referente</th>
+            <th>Partecipanti</th>
+            <th>Sintesi</th>
+          </tr>
+        </thead>
+        <tbody id="recordsTable"></tbody>
+      </table>
+    </section>
+  </main>
+
+  <footer>
+    <small>Demo concettuale: Teams + Power Apps UX + AI recap + SharePoint repository.</small>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
